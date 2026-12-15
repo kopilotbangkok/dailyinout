@@ -126,6 +126,8 @@ html[lang="my"] body{font-family:"Aka10-Light","Inter","Noto Sans Myanmar","Pada
 .gc{max-width:340px}.gc b{font-size:20px;display:block;margin:6px 0}.gc p{color:var(--mu);margin:0 0 6px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1517">
 </head>
 <body>
 <main>
@@ -404,6 +406,7 @@ let syncSt='busy';
 const CHK='<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',CRS='<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function setSync(st){syncSt=st;const e=$('#sbd'),b=$('#bkb');if(!e)return;e.className='sb '+st;e.innerHTML=st==='ok'?CHK:st==='err'?CRS:'';const lb=t(st==='ok'?'syncOk':st==='err'?'syncBad':'syncBusy');e.title=b.title=lb;b.setAttribute('aria-label',t('backup')+': '+lb)}
 const alog=m=>{try{const a=load('ie-authlog',[]);a.push(new Date().toTimeString().slice(0,8)+' '+m);localStorage.setItem('ie-authlog',JSON.stringify(a.slice(-8)))}catch(e){}};
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 try{SB&&SB.auth.getSession().then(r=>alog('getSession '+(r.error?'err '+r.error.message:(r.data.session?'ok':'none')))).catch(e=>alog('getSession ex '+(e&&e.message)))}catch(e){}
 try{alog('load key='+(Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))?'yes':'NO')+' backup='+(load('ie-sess',null)?'yes':'no'));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(r=>alog('persist='+r))}catch(e){}
 const sig=x=>JSON.stringify([x.d,x.t,x.c,x.a,x.n]);

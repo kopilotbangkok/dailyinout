@@ -104,7 +104,9 @@ label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
 .bbtn.dng{background:var(--ex);border-color:var(--ex);color:#fff}.bbtn.okb{background:var(--ac);border-color:var(--ac);color:var(--act)}
 #cbk{z-index:85}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 2px}
-.hi{font-weight:700;font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hi{font-weight:700;font-size:17px;min-width:0;display:flex;align-items:center;gap:8px}
+.hi span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hi svg{flex:none}
 .hb{display:flex;gap:4px}
 html[lang="my"] body{font-family:"Aka10-Light","Inter","Noto Sans Myanmar","Padauk","Myanmar Text",system-ui,sans-serif}
 .bbtn[aria-pressed=true]{border-color:var(--in);color:var(--in);background:var(--inb)}
@@ -397,7 +399,12 @@ const SB=(window.supabase&&CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY)?supabase.cre
 let USER=null,UNAME='',synced=new Map(),timer=null,pulling=false,dirty=false;
 const sig=x=>JSON.stringify([x.d,x.t,x.c,x.a,x.n]);
 const cache=()=>{try{localStorage.setItem('ie-entries',JSON.stringify(E));localStorage.setItem('ie-cats',JSON.stringify(CATS))}catch(e){}};
-function greet(){const h=new Date().getHours();$('#hi').textContent=(h<12?t('gm'):h<17?t('ga'):t('ge'))+(UNAME?' @'+UNAME:'')}
+function greet(){const h=new Date().getHours();
+ const k=h>=5&&h<12?'gm':h>=12&&h<17?'ga':'ge';
+ const P={gm:['#f59e0b','<path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 2v7"/><path d="M4.22 10.22l1.42 1.42"/><path d="M1 18h2"/><path d="M21 18h2"/><path d="M18.36 11.64l1.42-1.42"/><path d="M23 22H1"/><path d="M8 6l4-4 4 4"/>'],ga:['#f59e0b','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'],ge:['#8ea6ff','<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>']}[k];
+ const el=$('#hi');
+ el.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="'+P[0]+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[1]+'</svg>'+(UNAME?'<span>@'+esc(UNAME)+'</span>':'');
+ el.title=el.dataset.g=t(k);el.setAttribute('aria-label',t(k)+(UNAME?' @'+UNAME:''))}
 function gate(){const out=!!SB&&!USER;$('#gate').hidden=!out;document.querySelector('main').inert=out;
  $('#gh').textContent=t('gateHint');$('#login').textContent=t('loginBtn');
  if(out&&window.lottie&&!$('#gcoin').firstChild)lottie.loadAnimation({container:$('#gcoin'),renderer:'svg',loop:true,autoplay:!RM,animationData:JSON.parse(JSON.stringify(COIN))})}

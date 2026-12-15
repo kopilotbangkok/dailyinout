@@ -418,7 +418,7 @@ function greet(){const h=new Date().getHours();
  el.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="'+P[0]+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[1]+'</svg>'+(UNAME?'<span>@'+esc(UNAME)+'</span>':'');
  el.title=el.dataset.g=t(k);el.setAttribute('aria-label',t(k)+(UNAME?' @'+UNAME:''))}
 function gate(){const out=!!SB&&authReady&&!USER;if(!SB||(authReady&&!USER))setSync('err');else if(!authReady)setSync('busy');$('#gate').hidden=!out;document.querySelector('main').inert=out;
- $('#gh').textContent=t('gateHint');$('#gdbg').textContent=out?load('ie-authlog',[]).join('\n'):'';$('#login').textContent=t('loginBtn');
+ $('#gh').textContent=t('gateHint');$('#gdbg').textContent=(out&&/[?&]debug/.test(location.search))?load('ie-authlog',[]).join('\n'):'';$('#login').textContent=t('loginBtn');
  if(out&&window.lottie&&!$('#gcoin').firstChild)lottie.loadAnimation({container:$('#gcoin'),renderer:'svg',loop:true,autoplay:!RM,animationData:JSON.parse(JSON.stringify(COIN))})}
 async function push(force){
  if(!SB||!USER){setSync('err');return}

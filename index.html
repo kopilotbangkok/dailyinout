@@ -160,7 +160,7 @@ html[lang="my"] body{font-family:"Aka10-Light","Inter","Noto Sans Myanmar","Pada
 <button class="bbtn" id="fSave" data-i="fileSave">ဖိုင်အဖြစ် သိမ်းမည် (.json)</button>
 <label class="bbtn" for="fLoad" data-i="fileLoad">ဖိုင်မှ ပြန်ထည့်မည်</label><input id="fLoad" type="file" accept=".json,application/json" hidden>
 </section>
-<div id="gate" hidden><div class="gc"><div class="coin" id="gcoin"></div><b data-i="appTitle">ဝင်ငွေ / ထွက်ငွေ မှတ်တမ်း</b><p id="gh"></p><button class="save" id="login">ဝင်ရောက်မည်</button></div></div>
+<div id="gate" hidden><div class="gc"><div class="coin" id="gcoin"></div><b data-i="appTitle">ဝင်ငွေ / ထွက်ငွေ မှတ်တမ်း</b><p id="gh"></p><button class="save" id="login">ဝင်ရောက်မည်</button><p id="gdbg" style="margin-top:18px;font-size:11px;line-height:1.5;color:var(--mu);opacity:.75;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere"></p></div></div>
 <section class="sheet" id="tsheet" role="dialog" aria-modal="true" aria-label="Tips">
 <div class="sh-h"><b data-i="tipTitle">မုန့်ဖိုးလေး ပေးမလား? ☕</b><button class="ig" id="tclose" data-ia="close" aria-label="ပိတ်မည်">×</button></div>
 <div class="tipbox"><p data-i="tipText">ဒီ app ကို အသုံးဝင်တယ်ဆိုရင် မုန့်ဖိုးလေး ကူညီနိုင်ပါတယ်။ မပေးလည်း ပြဿနာမရှိပါဘူး၊ ဆက်သုံးနိုင်ပါတယ်။ ကျေးဇူးတင်ပါတယ်။</p>
@@ -396,7 +396,9 @@ const ico=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke
 const IC={edit:ico('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),del:ico('<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>')};
 const CFG=window.APP_CONFIG||{};
 const SB=(window.supabase&&CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY)?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
-let USER=null,UNAME='',synced=new Map(),timer=null,pulling=false,dirty=false,authReady=false;
+let USER=null,UNAME='',synced=new Map(),timer=null,pulling=false,dirty=false,authReady=false,restoreTried=false,manualOut=false;
+const alog=m=>{try{const a=load('ie-authlog',[]);a.push(new Date().toTimeString().slice(0,8)+' '+m);localStorage.setItem('ie-authlog',JSON.stringify(a.slice(-8)))}catch(e){}};
+try{alog('load key='+(Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))?'yes':'NO')+' backup='+(load('ie-sess',null)?'yes':'no'));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(r=>alog('persist='+r))}catch(e){}
 const sig=x=>JSON.stringify([x.d,x.t,x.c,x.a,x.n]);
 const cache=()=>{try{localStorage.setItem('ie-entries',JSON.stringify(E));localStorage.setItem('ie-cats',JSON.stringify(CATS))}catch(e){}};
 function greet(){const h=new Date().getHours();
@@ -406,7 +408,7 @@ function greet(){const h=new Date().getHours();
  el.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="'+P[0]+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[1]+'</svg>'+(UNAME?'<span>@'+esc(UNAME)+'</span>':'');
  el.title=el.dataset.g=t(k);el.setAttribute('aria-label',t(k)+(UNAME?' @'+UNAME:''))}
 function gate(){const out=!!SB&&authReady&&!USER;$('#gate').hidden=!out;document.querySelector('main').inert=out;
- $('#gh').textContent=t('gateHint');$('#login').textContent=t('loginBtn');
+ $('#gh').textContent=t('gateHint');$('#gdbg').textContent=out?load('ie-authlog',[]).join('\n'):'';$('#login').textContent=t('loginBtn');
  if(out&&window.lottie&&!$('#gcoin').firstChild)lottie.loadAnimation({container:$('#gcoin'),renderer:'svg',loop:true,autoplay:!RM,animationData:JSON.parse(JSON.stringify(COIN))})}
 async function push(force){
  if(!SB||!USER||pulling)return;
@@ -449,7 +451,7 @@ $('#login').onclick=()=>SB.auth.signInWithOAuth({provider:'google',options:{redi
 $('#lo').onclick=async()=>{
  if(!SB){toast(t('noSB'),{kind:'err'});return}
  if(!await ask(t('logoutQ'),t('logoutT'),t('logoutBtn'),true))return;
- await SB.auth.signOut();USER=null;UNAME='';synced=new Map();E=[];CATS=defCats(LANG);cache();closeSheet();greet();gate();render()};
+ manualOut=true;try{localStorage.removeItem('ie-sess')}catch(e){}await SB.auth.signOut();USER=null;UNAME='';synced=new Map();E=[];CATS=defCats(LANG);cache();closeSheet();greet();gate();render()};
 window.addEventListener('online',()=>{if(USER&&dirty)push(false)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&USER&&!dirty&&!pulling)pull().catch(()=>{})});
 window.addEventListener('pagehide',()=>{if(dirty&&USER){clearTimeout(timer);push(false)}});
@@ -470,7 +472,14 @@ $('#cDown').onclick=()=>pull().then(()=>{closeSheet();toast(t('pulled'),{kind:'o
 $('#fSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([snapJ()],{type:'application/json'}));a.download='income-expense-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('#fLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{closeSheet();applyBackup(t)});e.target.value=''};
 if(SB)SB.auth.onAuthStateChange((ev,sess)=>{
- authReady=true;const u=sess&&sess.user||null;
+ const u=sess&&sess.user||null;
+ alog(ev+' '+(u?'user':'none'));
+ if(u){manualOut=false;try{localStorage.setItem('ie-sess',JSON.stringify({a:sess.access_token,r:sess.refresh_token}))}catch(e){}}
+ const bk=load('ie-sess',null);
+ if(!u&&!manualOut&&bk&&bk.r&&!restoreTried){restoreTried=true;
+  setTimeout(()=>SB.auth.setSession({access_token:bk.a,refresh_token:bk.r}).then(r=>{if(r.error){alog('restore fail: '+r.error.message);authReady=true;gate()}else alog('restore ok')}).catch(e=>{alog('restore err '+(e&&e.message));authReady=true;gate()}),0);
+  return}
+ authReady=true;
  if(u&&(!USER||USER.id!==u.id)){USER=u;const m=u.user_metadata||{};UNAME=m.full_name||m.name||(u.email||'').split('@')[0];greet();gate();bnote();
   setTimeout(()=>pull().catch(e=>toast(t('dataFail')+(e&&e.message?' – '+e.message:''),{kind:'err'})),0)}
  else if(!u&&USER){USER=null;gate()}else if(!u)gate()});

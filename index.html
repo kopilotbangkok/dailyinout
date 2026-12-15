@@ -399,11 +399,12 @@ const ico=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke
 const IC={edit:ico('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),del:ico('<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>')};
 const CFG=window.APP_CONFIG||{};
 const SB=(window.supabase&&CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY)?supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
-let USER=null,UNAME='',synced=new Map(),timer=null,pulling=false,dirty=false,authReady=false,restoreTried=false,manualOut=false;
+let USER=null,UNAME='',synced=new Map(),timer=null,pulling=false,dirty=false,authReady=false,restoreTried=0,manualOut=false;
 let syncSt='busy';
 const CHK='<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',CRS='<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function setSync(st){syncSt=st;const e=$('#sbd'),b=$('#bkb');if(!e)return;e.className='sb '+st;e.innerHTML=st==='ok'?CHK:st==='err'?CRS:'';const lb=t(st==='ok'?'syncOk':st==='err'?'syncBad':'syncBusy');e.title=b.title=lb;b.setAttribute('aria-label',t('backup')+': '+lb)}
 const alog=m=>{try{const a=load('ie-authlog',[]);a.push(new Date().toTimeString().slice(0,8)+' '+m);localStorage.setItem('ie-authlog',JSON.stringify(a.slice(-8)))}catch(e){}};
+try{SB&&SB.auth.getSession().then(r=>alog('getSession '+(r.error?'err '+r.error.message:(r.data.session?'ok':'none')))).catch(e=>alog('getSession ex '+(e&&e.message)))}catch(e){}
 try{alog('load key='+(Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))?'yes':'NO')+' backup='+(load('ie-sess',null)?'yes':'no'));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(r=>alog('persist='+r))}catch(e){}
 const sig=x=>JSON.stringify([x.d,x.t,x.c,x.a,x.n]);
 const cache=()=>{try{localStorage.setItem('ie-entries',JSON.stringify(E));localStorage.setItem('ie-cats',JSON.stringify(CATS))}catch(e){}};
@@ -481,11 +482,11 @@ $('#fSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createOb
 $('#fLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{closeSheet();applyBackup(t)});e.target.value=''};
 if(SB)SB.auth.onAuthStateChange((ev,sess)=>{
  const u=sess&&sess.user||null;
- alog(ev+' '+(u?'user':'none'));
+ alog(ev+' '+(u?'user':'none')+(sess&&sess.expires_at?' exp='+Math.round(sess.expires_at-Date.now()/1000)+'s':''));
  if(u){manualOut=false;try{localStorage.setItem('ie-sess',JSON.stringify({a:sess.access_token,r:sess.refresh_token}))}catch(e){}}
  const bk=load('ie-sess',null);
- if(!u&&!manualOut&&bk&&bk.r&&!restoreTried){restoreTried=true;
-  setTimeout(()=>SB.auth.setSession({access_token:bk.a,refresh_token:bk.r}).then(r=>{if(r.error){alog('restore fail: '+r.error.message);authReady=true;gate()}else alog('restore ok')}).catch(e=>{alog('restore err '+(e&&e.message));authReady=true;gate()}),0);
+ if(!u&&!manualOut&&bk&&bk.r&&restoreTried<3){restoreTried++;
+  setTimeout(()=>SB.auth.setSession({access_token:bk.a,refresh_token:bk.r}).then(r=>{if(r.error){alog('restore fail: '+r.error.message);authReady=true;gate()}else alog('restore ok')}).catch(e=>{alog('restore err '+(e&&e.message));authReady=true;gate()}),restoreTried>1?1500:0);
   return}
  authReady=true;
  if(u&&(!USER||USER.id!==u.id)){USER=u;const m=u.user_metadata||{};UNAME=m.full_name||m.name||(u.email||'').split('@')[0];greet();gate();bnote();setSync('busy');

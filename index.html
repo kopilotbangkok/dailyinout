@@ -161,7 +161,8 @@ label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
 <div class="tipbox"><p>ဒီ app ကို အသုံးဝင်တယ်ဆိုရင် မုန့်ဖိုးလေး ကူညီနိုင်ပါတယ်။ မပေးလည်း ပြဿနာမရှိပါဘူး၊ ဆက်သုံးနိုင်ပါတယ်။ ကျေးဇူးတင်ပါတယ်။</p>
 <img id="tipimg" src="tip-qr.png" alt="Bank QR" onerror="this.style.display='none';document.getElementById('tipmiss').style.display='block'">
 <p id="tipmiss">QR ပုံ မထည့်ရသေးပါ (tip-qr.png)</p>
-<p>ဘဏ် app ထဲက <b>Scan</b> နဲ့ ဒီ QR ကို scan ဖတ်ပါ။</p></div>
+<p>ဘဏ် app ထဲက <b>Scan</b> နဲ့ ဒီ QR ကို scan ဖတ်ပါ။ ဒါမှမဟုတ် ပုံကို သိမ်းပြီး ဘဏ် app ထဲက gallery ကနေ ရွေးဖတ်နိုင်ပါတယ်။</p>
+<button class="save" id="tipsave" type="button">ပုံကို သိမ်းမည်</button></div>
 </section>
 <div class="bk" id="cbk"></div>
 <div id="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cT" hidden><b id="cT"></b><p id="cP"></p><div class="cb"><button class="bbtn" id="cNo">မလုပ်တော့ပါ</button><button class="bbtn" id="cYes"></button></div></div>
@@ -410,6 +411,14 @@ $('#lo').onclick=async()=>{
 $('#bkb').onclick=()=>{bnote();$('#bk').classList.add('on');$('#bsheet').classList.add('on')};
 $('#bclose').onclick=closeSheet;
 $('#tclose').onclick=closeSheet;
+$('#tipsave').onclick=async()=>{
+ const dl=()=>{const a=document.createElement('a');a.href='tip-qr.png';a.download='tip-qr.png';document.body.appendChild(a);a.click();a.remove();toast('ပုံကို သိမ်းပြီးပါပြီ',{kind:'ok'})};
+ try{
+  const r=await fetch('tip-qr.png');const b=await r.blob();
+  const f=new File([b],'tip-qr.png',{type:b.type||'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ dl()};
 $('#tipb').onclick=()=>{$('#bk').classList.add('on');$('#tsheet').classList.add('on')};
 $('#cUp').onclick=()=>push(true);
 $('#cDown').onclick=()=>pull().then(()=>{closeSheet();toast('Cloud မှ ပြန်ဆွဲပြီးပါပြီ',{kind:'ok'})}).catch(e=>toast('ပြန်ဆွဲလို့မရပါ'+(e&&e.message?' – '+e.message:''),{kind:'err'}));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>ဝင်ငွေ ထွက်ငွေ မှတ်တမ်း</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
 @font-face{font-family:"Aka10-Light";font-weight:400;font-style:normal;font-display:swap;src:local('A ka 10'),url('https://cdn.jsdelivr.net/gh/saturngod/myanmar-unicode-fonts@master/docs/Aka/Aka10-Light.ttf') format('truetype');}
 :root{--bg:#eef3f3;--sf:#fff;--tx:#12262a;--mu:#5b7175;--ln:#dbe5e6;--in:#0b7a70;--inb:#d9f1ed;--ex:#c2410c;--exb:#fde6d9;--ac:#12262a;--ac2:#1d4a4f;--act:#fff;--sh:0 8px 30px rgba(18,38,42,.18);
@@ -13,7 +13,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#0b1618;--sf:#142427;--tx:#e8f2f2;--mu:#8fa7aa;--ln:#25403f;--in:#4fd1c0;--inb:#143c38;--ex:#ff9a66;--exb:#44230f;--ac:#e8f2f2;--ac2:#2c6b6f;--act:#0b1618;--sh:0 8px 30px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"Aka10-Light","Inter","Noto Sans Myanmar","Padauk","Myanmar Text",system-ui,sans-serif;font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Inter","Noto Sans Thai","Noto Sans SC","Noto Sans Myanmar","Padauk",system-ui,sans-serif;font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 main{max-width:560px;margin:0 auto;padding:10px 14px 120px}
 button,input{font:inherit;color:inherit}
@@ -105,8 +105,10 @@ label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
 #cbk{z-index:85}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 2px}
 .hi{font-weight:700;font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hb{display:flex;gap:6px}
-.ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center;color:var(--tx)}
+.hb{display:flex;gap:4px}
+html[lang="my"] body{font-family:"Aka10-Light","Inter","Noto Sans Myanmar","Padauk","Myanmar Text",system-ui,sans-serif}
+.bbtn[aria-pressed=true]{border-color:var(--in);color:var(--in);background:var(--inb)}
+.ic{width:42px;height:42px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center;color:var(--tx)}
 .x svg{display:block;margin:auto}.x.del{color:var(--ex)}
 .bbtn{display:block;width:100%;min-height:50px;margin-top:10px;border:1.5px solid var(--ln);border-radius:14px;background:var(--bg);font-weight:600;text-align:center;line-height:50px;cursor:pointer}
 .tipbox{text-align:center}.tipbox p{color:var(--mu);margin:4px 0 10px}
@@ -123,49 +125,54 @@ label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
 <body>
 <main>
 <header class="hd"><div class="hi" id="hi"></div><div class="hb">
-<button class="ic" id="tipb" aria-label="Tips"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg></button>
-<button class="ic" id="bkb" aria-label="Backup"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></button>
-<button class="ic" id="lo" aria-label="Log out"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
+<button class="ic" id="langb" data-ia="lang" aria-label="Language"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></button>
+<button class="ic" id="tipb" data-ia="tips" aria-label="Tips"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg></button>
+<button class="ic" id="bkb" data-ia="backup" aria-label="Backup"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></button>
+<button class="ic" id="lo" data-ia="logout" aria-label="Log out"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
 </div></header>
 <div class="top">
-<div class="tabs" role="group" aria-label="ကြည့်မည့်ကာလ"><button data-v="day">နေ့စဉ်</button><button data-v="month">လစဉ်</button><button data-v="year">နှစ်စဉ်</button></div>
-<div class="nav"><button id="prev" aria-label="ရှေ့ကာလ">‹</button><div class="lb" id="lb" aria-live="polite"></div><button id="next" aria-label="နောက်ကာလ">›</button><button class="tdy" id="tdy">ယနေ့</button></div>
+<div class="tabs" role="group" data-ia="period" aria-label="ကြည့်မည့်ကာလ"><button data-v="day" data-i="day">နေ့စဉ်</button><button data-v="month" data-i="month">လစဉ်</button><button data-v="year" data-i="year">နှစ်စဉ်</button></div>
+<div class="nav"><button id="prev" data-ia="prev" aria-label="ရှေ့ကာလ">‹</button><div class="lb" id="lb" aria-live="polite"></div><button id="next" data-ia="next" aria-label="နောက်ကာလ">›</button><button class="tdy" id="tdy" data-i="today">ယနေ့</button></div>
 </div>
-<div class="hero"><small>လက်ကျန် (฿)</small><div class="big" id="sB">0</div>
-<div class="two"><div><small>ဝင်ငွေ</small><b id="sI">0</b></div><div><small>ထွက်ငွေ</small><b id="sE">0</b></div></div></div>
+<div class="hero"><small data-i="balance">လက်ကျန် (฿)</small><div class="big" id="sB">0</div>
+<div class="two"><div><small data-i="income">ဝင်ငွေ</small><b id="sI">0</b></div><div><small data-i="expense">ထွက်ငွေ</small><b id="sE">0</b></div></div></div>
 <h2 id="bdT"></h2><div class="card" id="bd"></div>
-<h2 id="enT">မှတ်တမ်းများ</h2><div class="card" id="en"></div>
+<h2 id="enT" data-i="entries">မှတ်တမ်းများ</h2><div class="card" id="en"></div>
 </main>
-<button class="fab" id="fab" aria-label="မှတ်တမ်းအသစ်ထည့်ရန်">+</button>
+<button class="fab" id="fab" data-ia="addNew" aria-label="မှတ်တမ်းအသစ်ထည့်ရန်">+</button>
 <div class="bk" id="bk"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" aria-hidden="true">
-<div class="sh-h"><b id="shT">မှတ်တမ်းအသစ်</b><button class="ig" id="close" aria-label="ပိတ်မည်">×</button></div>
-<div class="seg"><button class="si" data-t="i">ဝင်ငွေ</button><button class="se" data-t="e">ထွက်ငွေ</button></div>
-<input class="amtin" id="amt" type="number" inputmode="decimal" min="0" placeholder="0" aria-label="ပမာဏ (ဘတ်)">
-<label>အမျိုးအစား</label><div id="chips"></div>
-<label for="date">ရက်စွဲ</label><input class="fld" id="date" type="date">
-<label for="note">မှတ်ချက်</label><input class="fld" id="note" type="text" placeholder="မလိုလည်းရပါတယ်">
-<button class="save" id="save">သိမ်းမည်</button>
+<div class="sh-h"><b id="shT">မှတ်တမ်းအသစ်</b><button class="ig" id="close" data-ia="close" aria-label="ပိတ်မည်">×</button></div>
+<div class="seg"><button class="si" data-t="i" data-i="income">ဝင်ငွေ</button><button class="se" data-t="e" data-i="expense">ထွက်ငွေ</button></div>
+<input class="amtin" id="amt" type="number" inputmode="decimal" min="0" placeholder="0" data-ia="amountAria" aria-label="ပမာဏ (ဘတ်)">
+<label data-i="category">အမျိုးအစား</label><div id="chips"></div>
+<label for="date" data-i="date">ရက်စွဲ</label><input class="fld" id="date" type="date">
+<label for="note" data-i="note">မှတ်ချက်</label><input class="fld" id="note" type="text" data-ip="optional" placeholder="မလိုလည်းရပါတယ်">
+<button class="save" id="save" data-i="save">သိမ်းမည်</button>
 </section>
 <section class="sheet" id="bsheet" role="dialog" aria-modal="true" aria-label="Backup">
-<div class="sh-h"><b>Backup</b><button class="ig" id="bclose" aria-label="ပိတ်မည်">×</button></div>
+<div class="sh-h"><b data-i="backup">Backup</b><button class="ig" id="bclose" data-ia="close" aria-label="ပိတ်မည်">×</button></div>
 <p class="bnote" id="bnote"></p>
 <button class="bbtn" id="cUp">Cloud သို့ backup လုပ်မည်</button>
 <button class="bbtn" id="cDown">Cloud မှ ပြန်ယူမည်</button>
-<button class="bbtn" id="fSave">ဖိုင်အဖြစ် သိမ်းမည် (.json)</button>
-<label class="bbtn" for="fLoad">ဖိုင်မှ ပြန်ထည့်မည်</label><input id="fLoad" type="file" accept=".json,application/json" hidden>
+<button class="bbtn" id="fSave" data-i="fileSave">ဖိုင်အဖြစ် သိမ်းမည် (.json)</button>
+<label class="bbtn" for="fLoad" data-i="fileLoad">ဖိုင်မှ ပြန်ထည့်မည်</label><input id="fLoad" type="file" accept=".json,application/json" hidden>
 </section>
-<div id="gate" hidden><div class="gc"><div class="coin" id="gcoin"></div><b>ဝင်ငွေ / ထွက်ငွေ မှတ်တမ်း</b><p id="gh"></p><button class="save" id="login">ဝင်ရောက်မည်</button></div></div>
+<div id="gate" hidden><div class="gc"><div class="coin" id="gcoin"></div><b data-i="appTitle">ဝင်ငွေ / ထွက်ငွေ မှတ်တမ်း</b><p id="gh"></p><button class="save" id="login">ဝင်ရောက်မည်</button></div></div>
 <section class="sheet" id="tsheet" role="dialog" aria-modal="true" aria-label="Tips">
-<div class="sh-h"><b>မုန့်ဖိုးလေး ပေးမလား? ☕</b><button class="ig" id="tclose" aria-label="ပိတ်မည်">×</button></div>
-<div class="tipbox"><p>ဒီ app ကို အသုံးဝင်တယ်ဆိုရင် မုန့်ဖိုးလေး ကူညီနိုင်ပါတယ်။ မပေးလည်း ပြဿနာမရှိပါဘူး၊ ဆက်သုံးနိုင်ပါတယ်။ ကျေးဇူးတင်ပါတယ်။</p>
+<div class="sh-h"><b data-i="tipTitle">မုန့်ဖိုးလေး ပေးမလား? ☕</b><button class="ig" id="tclose" data-ia="close" aria-label="ပိတ်မည်">×</button></div>
+<div class="tipbox"><p data-i="tipText">ဒီ app ကို အသုံးဝင်တယ်ဆိုရင် မုန့်ဖိုးလေး ကူညီနိုင်ပါတယ်။ မပေးလည်း ပြဿနာမရှိပါဘူး၊ ဆက်သုံးနိုင်ပါတယ်။ ကျေးဇူးတင်ပါတယ်။</p>
 <img id="tipimg" src="tip-qr.png" alt="Bank QR" onerror="this.style.display='none';document.getElementById('tipmiss').style.display='block'">
-<p id="tipmiss">QR ပုံ မထည့်ရသေးပါ (tip-qr.png)</p>
-<p>ဘဏ် app ထဲက <b>Scan</b> နဲ့ ဒီ QR ကို scan ဖတ်ပါ။ ဒါမှမဟုတ် ပုံကို သိမ်းပြီး ဘဏ် app ထဲက gallery ကနေ ရွေးဖတ်နိုင်ပါတယ်။</p>
-<button class="save" id="tipsave" type="button">ပုံကို သိမ်းမည်</button></div>
+<p id="tipmiss" data-i="tipMiss">QR ပုံ မထည့်ရသေးပါ (tip-qr.png)</p>
+<p data-ih="tipScan">ဘဏ် app ထဲက <b>Scan</b> နဲ့ ဒီ QR ကို scan ဖတ်ပါ။ ဒါမှမဟုတ် ပုံကို သိမ်းပြီး ဘဏ် app ထဲက gallery ကနေ ရွေးဖတ်နိုင်ပါတယ်။</p>
+<button class="save" id="tipsave" type="button" data-i="tipSave">ပုံကို သိမ်းမည်</button></div>
+</section>
+<section class="sheet" id="lsheet" role="dialog" aria-modal="true" aria-label="Language">
+<div class="sh-h"><b data-i="langTitle">ဘာသာစကား ရွေးပါ</b><button class="ig" id="lclose" data-ia="close" aria-label="Close">×</button></div>
+<div id="langs"></div>
 </section>
 <div class="bk" id="cbk"></div>
-<div id="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cT" hidden><b id="cT"></b><p id="cP"></p><div class="cb"><button class="bbtn" id="cNo">မလုပ်တော့ပါ</button><button class="bbtn" id="cYes"></button></div></div>
+<div id="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cT" hidden><b id="cT"></b><p id="cP"></p><div class="cb"><button class="bbtn" id="cNo" data-i="cancel">မလုပ်တော့ပါ</button><button class="bbtn" id="cYes"></button></div></div>
 <div id="ok" aria-hidden="true"><div id="okAnim"></div></div>
 <div id="toasts" role="status" aria-live="polite"></div>
 <script src="config.js"></script>
@@ -174,8 +181,6 @@ label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
 
 <script>
 const $=s=>document.querySelector(s);
-const MON=['ဇန်နဝါရီ','ဖေဖော်ဝါရီ','မတ်','ဧပြီ','မေ','ဇွန်','ဇူလိုင်','ဩဂုတ်','စက်တင်ဘာ','အောက်တိုဘာ','နိုဝင်ဘာ','ဒီဇင်ဘာ'];
-const DEF={i:['ရောင်းရငွေ','လစာ','အခြားဝင်ငွေ'],e:['အစားအသောက်','ငှားရမ်းခ','ခရီးစရိတ်','အခြားထွက်ငွေ']};
 const p2=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const today=()=>ymd(new Date());
@@ -183,12 +188,42 @@ const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if((k==='ie-entries'||k==='ie-cats')&&window.__sync)window.__sync()};
-let E=load('ie-entries',[]),CATS=load('ie-cats',DEF);
-if(!CATS.i||!CATS.e)CATS=DEF;
+/* ---- i18n ---- */
+const LANGS=[['my','မြန်မာ'],['en','English'],['th','ไทย'],['zh','中文'],['ru','Русский']];
+const T={
+my:{appTitle:'ဝင်ငွေ / ထွက်ငွေ မှတ်တမ်း',tips:'Tips',backup:'Backup',logout:'Log out',lang:'ဘာသာစကား',period:'ကြည့်မည့်ကာလ',day:'နေ့စဉ်',month:'လစဉ်',year:'နှစ်စဉ်',prev:'ရှေ့ကာလ',next:'နောက်ကာလ',today:'ယနေ့',balance:'လက်ကျန် (฿)',income:'ဝင်ငွေ',expense:'ထွက်ငွေ',entries:'မှတ်တမ်းများ',addNew:'မှတ်တမ်းအသစ်ထည့်ရန်',newEntry:'မှတ်တမ်းအသစ်',editEntry:'မှတ်တမ်းပြင်မည်',close:'ပိတ်မည်',amountAria:'ပမာဏ (ဘတ်)',category:'အမျိုးအစား',date:'ရက်စွဲ',note:'မှတ်ချက်',optional:'မလိုလည်းရပါတယ်',save:'သိမ်းမည်',saveEdit:'ပြင်ပြီးသိမ်းမည်',syncNow:'Cloud သို့ အခု sync လုပ်မည်',pullNow:'Cloud မှ ပြန်ဆွဲမည်',fileSave:'ဖိုင်အဖြစ် သိမ်းမည် (.json)',fileLoad:'ဖိုင်မှ ပြန်ထည့်မည်',gateHint:'Google account နဲ့ ဝင်ပြီး ဒေတာကို cloud မှာ သိမ်းပါ',loginBtn:'Google နဲ့ ဝင်မည်',tipTitle:'မုန့်ဖိုးလေး ပေးမလား? ☕',tipText:'ဒီ app ကို အသုံးဝင်တယ်ဆိုရင် မုန့်ဖိုးလေး ကူညီနိုင်ပါတယ်။ မပေးလည်း ပြဿနာမရှိပါဘူး၊ ဆက်သုံးနိုင်ပါတယ်။ ကျေးဇူးတင်ပါတယ်။',tipMiss:'QR ပုံ မထည့်ရသေးပါ (tip-qr.png)',tipScan:'ဘဏ် app ထဲက <b>Scan</b> နဲ့ ဒီ QR ကို scan ဖတ်ပါ။ ဒါမှမဟုတ် ပုံကို သိမ်းပြီး ဘဏ် app ထဲက gallery ကနေ ရွေးဖတ်နိုင်ပါတယ်။',tipSave:'ပုံကို သိမ်းမည်',tipSaved:'ပုံကို သိမ်းပြီးပါပြီ',cancel:'မလုပ်တော့ပါ',byDay:'ရက်အလိုက်',byMonth:'လအလိုက်',inS:'ဝင်',outS:'ထွက်',empty1:'ဤကာလအတွက် မှတ်တမ်း မရှိသေးပါ',empty2:'ဤကာလအတွက် မှတ်တမ်း မရှိသေးပါ။<br>ညာဘက်အောက်က + ကို နှိပ်ပါ',edit:'ပြင်မည်',del:'ဖျက်မည်',delCatA:'{0} ဖျက်မည်',catName:'အမျိုးအစားအမည်',newCatAria:'အမျိုးအစားအသစ်',add:'ထည့်မည်',newCat:'+ အသစ်',done:'ပြီးပြီ',manage:'ပြင်/ဖျက်',minCat:'အနည်းဆုံး အမျိုးအစား တစ်ခု ရှိရပါမယ်',catDeleted:'"{0}" ကို ဖျက်ပြီးပါပြီ',undo:'ပြန်ယူမည်',enterName:'အမည်ထည့်ပါ',catExists:'ဤအမျိုးအစား ရှိပြီးသား ဖြစ်ပါတယ်',catAdded:'အမျိုးအစားအသစ် ထည့်ပြီးပါပြီ',amtErr:'ပမာဏကို 0 ထက်ကြီးအောင် ထည့်ပါ',pickCat:'အမျိုးအစား ရွေးပါ',pickDate:'ရက်စွဲ ရွေးပါ',saveQ:'ပြင်ဆင်ချက် သိမ်းမလား?',saveT:'ဒီမှတ်တမ်းကို ပြောင်းလဲထားတဲ့အတိုင်း အစားထိုးပါမယ်',saved:'မှတ်တမ်း သိမ်းပြီးပါပြီ',edited:'ပြင်ပြီးပါပြီ',delQ:'ဖျက်မလား?',delT:'{0} · {1} ฿ မှတ်တမ်းကို ဖျက်ပါမယ်',delBtn:'ဖျက်မည်',deleted:'ဖျက်ပြီးပါပြီ',syncDone:'Cloud နဲ့ sync လုပ်ပြီးပါပြီ',syncFail:'Sync မအောင်မြင်ပါ',bnoteOn:'Cloud နဲ့ အလိုအလျောက် sync လုပ်နေပါတယ်။ မှတ်တမ်းထည့်/ပြင်/ဖျက်တိုင်း သိမ်းပြီး တခြားစက်ကနေ ပြန်ဖွင့်ရင် နောက်ဆုံးဒေတာ ပေါ်ပါမယ်။',bnoteLogin:'Google နဲ့ ဝင်ပြီးမှ cloud sync ရပါမယ်။',bnoteNo:'Supabase မချိတ်ရသေးပါ (config.js ကို ဖြည့်ပါ)။ ဖိုင်အဖြစ် backup လုပ်လို့ရပါတယ်။',bkReadErr:'Backup ဖိုင်ကို မဖတ်နိုင်ပါ',bkFmtErr:'Backup ဖိုင် ပုံစံမမှန်ပါ',restored:'ပြန်ထည့်ပြီးပါပြီ ({0} ခု)',undoBack:'နောက်ပြန်',noSB:'Supabase မချိတ်ရသေးပါ (config.js)',logoutQ:'Log out လုပ်မလား?',logoutT:'ဒီစက်ထဲက ဒေတာကို ရှင်းပါမယ်။ Cloud ထဲက ဒေတာ မပျက်ပါဘူး',logoutBtn:'Log out',pulled:'Cloud မှ ပြန်ဆွဲပြီးပါပြီ',pullFail:'ပြန်ဆွဲလို့မရပါ',dataFail:'ဒေတာမဖတ်နိုင်ပါ',langTitle:'ဘာသာစကား ရွေးပါ',gm:'Good morning',ga:'Good afternoon',ge:'Good evening'},
+en:{appTitle:'Income / Expense Tracker',tips:'Tips',backup:'Backup',logout:'Log out',lang:'Language',period:'Period',day:'Daily',month:'Monthly',year:'Yearly',prev:'Previous',next:'Next',today:'Today',balance:'Balance (฿)',income:'Income',expense:'Expense',entries:'Entries',addNew:'Add entry',newEntry:'New entry',editEntry:'Edit entry',close:'Close',amountAria:'Amount (baht)',category:'Category',date:'Date',note:'Note',optional:'Optional',save:'Save',saveEdit:'Save changes',syncNow:'Sync to cloud now',pullNow:'Pull from cloud',fileSave:'Save as file (.json)',fileLoad:'Restore from file',gateHint:'Sign in with Google to keep your data in the cloud',loginBtn:'Sign in with Google',tipTitle:'Buy me a snack? ☕',tipText:'If this app is useful to you, you can support me with a small tip. It is completely optional, and you can keep using the app either way. Thank you!',tipMiss:'QR image not added yet (tip-qr.png)',tipScan:'Open your banking app and use <b>Scan</b> to scan this QR, or save the image and pick it from your gallery in the banking app.',tipSave:'Save image',tipSaved:'Image saved',cancel:'Cancel',byDay:'By day',byMonth:'By month',inS:'In',outS:'Out',empty1:'No entries for this period yet',empty2:'No entries for this period yet.<br>Tap the + button at the bottom right',edit:'Edit',del:'Delete',delCatA:'Delete {0}',catName:'Category name',newCatAria:'New category',add:'Add',newCat:'+ New',done:'Done',manage:'Edit/Delete',minCat:'At least one category is required',catDeleted:'"{0}" deleted',undo:'Undo',enterName:'Enter a name',catExists:'This category already exists',catAdded:'Category added',amtErr:'Enter an amount greater than 0',pickCat:'Choose a category',pickDate:'Choose a date',saveQ:'Save changes?',saveT:'This entry will be replaced with your changes',saved:'Entry saved',edited:'Entry updated',delQ:'Delete?',delT:'This will delete the entry {0} · {1} ฿',delBtn:'Delete',deleted:'Deleted',syncDone:'Synced with the cloud',syncFail:'Sync failed',bnoteOn:'Syncing with the cloud automatically. Every add, edit or delete is saved, and your latest data appears when you open the app on another device.',bnoteLogin:'Sign in with Google to enable cloud sync.',bnoteNo:'Supabase is not connected yet (fill in config.js). You can still back up to a file.',bkReadErr:'Could not read the backup file',bkFmtErr:'Backup file format is invalid',restored:'Restored ({0} entries)',undoBack:'Undo',noSB:'Supabase is not connected (config.js)',logoutQ:'Log out?',logoutT:'Data on this device will be cleared. Your data in the cloud is not affected.',logoutBtn:'Log out',pulled:'Pulled from the cloud',pullFail:'Could not pull from the cloud',dataFail:'Could not load data',langTitle:'Choose language',gm:'Good morning',ga:'Good afternoon',ge:'Good evening'},
+th:{appTitle:'บันทึกรายรับ-รายจ่าย',tips:'ทิป',backup:'สำรองข้อมูล',logout:'ออกจากระบบ',lang:'ภาษา',period:'ช่วงเวลา',day:'รายวัน',month:'รายเดือน',year:'รายปี',prev:'ก่อนหน้า',next:'ถัดไป',today:'วันนี้',balance:'คงเหลือ (฿)',income:'รายรับ',expense:'รายจ่าย',entries:'รายการ',addNew:'เพิ่มรายการ',newEntry:'รายการใหม่',editEntry:'แก้ไขรายการ',close:'ปิด',amountAria:'จำนวนเงิน (บาท)',category:'หมวดหมู่',date:'วันที่',note:'บันทึกเพิ่มเติม',optional:'ไม่ใส่ก็ได้',save:'บันทึก',saveEdit:'บันทึกการแก้ไข',syncNow:'ซิงก์ขึ้นคลาวด์ตอนนี้',pullNow:'ดึงข้อมูลจากคลาวด์',fileSave:'บันทึกเป็นไฟล์ (.json)',fileLoad:'กู้คืนจากไฟล์',gateHint:'เข้าสู่ระบบด้วย Google เพื่อเก็บข้อมูลไว้บนคลาวด์',loginBtn:'เข้าสู่ระบบด้วย Google',tipTitle:'เลี้ยงขนมสักหน่อยไหม? ☕',tipText:'หากแอปนี้มีประโยชน์กับคุณ สามารถให้ทิปเป็นค่าขนมเล็ก ๆ น้อย ๆ ได้ ไม่ให้ก็ไม่เป็นไร ใช้งานต่อได้ตามปกติ ขอบคุณครับ',tipMiss:'ยังไม่ได้ใส่รูป QR (tip-qr.png)',tipScan:'เปิดแอปธนาคารแล้วใช้ <b>สแกน</b> QR นี้ หรือบันทึกรูปแล้วเลือกจากแกลเลอรีในแอปธนาคาร',tipSave:'บันทึกรูปภาพ',tipSaved:'บันทึกรูปภาพแล้ว',cancel:'ยกเลิก',byDay:'รายวัน',byMonth:'รายเดือน',inS:'รับ',outS:'จ่าย',empty1:'ยังไม่มีรายการในช่วงนี้',empty2:'ยังไม่มีรายการในช่วงนี้<br>กดปุ่ม + มุมขวาล่าง',edit:'แก้ไข',del:'ลบ',delCatA:'ลบ {0}',catName:'ชื่อหมวดหมู่',newCatAria:'หมวดหมู่ใหม่',add:'เพิ่ม',newCat:'+ ใหม่',done:'เสร็จ',manage:'แก้ไข/ลบ',minCat:'ต้องมีอย่างน้อยหนึ่งหมวดหมู่',catDeleted:'ลบ "{0}" แล้ว',undo:'เลิกทำ',enterName:'กรุณาใส่ชื่อ',catExists:'มีหมวดหมู่นี้อยู่แล้ว',catAdded:'เพิ่มหมวดหมู่แล้ว',amtErr:'กรุณาใส่จำนวนเงินมากกว่า 0',pickCat:'กรุณาเลือกหมวดหมู่',pickDate:'กรุณาเลือกวันที่',saveQ:'บันทึกการแก้ไขไหม?',saveT:'รายการนี้จะถูกแทนที่ด้วยข้อมูลที่แก้ไข',saved:'บันทึกรายการแล้ว',edited:'แก้ไขแล้ว',delQ:'ลบรายการไหม?',delT:'จะลบรายการ {0} · {1} ฿',delBtn:'ลบ',deleted:'ลบแล้ว',syncDone:'ซิงก์กับคลาวด์แล้ว',syncFail:'ซิงก์ไม่สำเร็จ',bnoteOn:'กำลังซิงก์กับคลาวด์อัตโนมัติ ทุกครั้งที่เพิ่ม แก้ไข หรือลบ ระบบจะบันทึกให้ และเมื่อเปิดบนอุปกรณ์อื่นจะเห็นข้อมูลล่าสุด',bnoteLogin:'เข้าสู่ระบบด้วย Google เพื่อใช้การซิงก์คลาวด์',bnoteNo:'ยังไม่ได้เชื่อมต่อ Supabase (กรอก config.js) แต่ยังสำรองเป็นไฟล์ได้',bkReadErr:'อ่านไฟล์สำรองไม่ได้',bkFmtErr:'รูปแบบไฟล์สำรองไม่ถูกต้อง',restored:'กู้คืนแล้ว ({0} รายการ)',undoBack:'เลิกทำ',noSB:'ยังไม่ได้เชื่อมต่อ Supabase (config.js)',logoutQ:'ออกจากระบบไหม?',logoutT:'ข้อมูลในอุปกรณ์นี้จะถูกล้าง ข้อมูลบนคลาวด์ไม่หาย',logoutBtn:'ออกจากระบบ',pulled:'ดึงข้อมูลจากคลาวด์แล้ว',pullFail:'ดึงข้อมูลจากคลาวด์ไม่ได้',dataFail:'โหลดข้อมูลไม่ได้',langTitle:'เลือกภาษา',gm:'สวัสดีตอนเช้า',ga:'สวัสดีตอนบ่าย',ge:'สวัสดีตอนเย็น'},
+zh:{appTitle:'收支记录',tips:'打赏',backup:'备份',logout:'退出登录',lang:'语言',period:'时间范围',day:'按日',month:'按月',year:'按年',prev:'上一个',next:'下一个',today:'今天',balance:'结余（฿）',income:'收入',expense:'支出',entries:'记录',addNew:'添加记录',newEntry:'新增记录',editEntry:'编辑记录',close:'关闭',amountAria:'金额（泰铢）',category:'类别',date:'日期',note:'备注',optional:'可不填',save:'保存',saveEdit:'保存修改',syncNow:'立即同步到云端',pullNow:'从云端拉取',fileSave:'保存为文件 (.json)',fileLoad:'从文件恢复',gateHint:'使用 Google 登录，将数据保存到云端',loginBtn:'使用 Google 登录',tipTitle:'请我吃点小零食？☕',tipText:'如果这个应用对你有帮助，欢迎打赏一点零食钱。不打赏也完全没关系，可以继续使用。谢谢！',tipMiss:'尚未添加二维码图片 (tip-qr.png)',tipScan:'打开银行应用，使用<b>扫一扫</b>扫描此二维码；也可以先保存图片，再在银行应用中从相册选择。',tipSave:'保存图片',tipSaved:'图片已保存',cancel:'取消',byDay:'按日',byMonth:'按月',inS:'收',outS:'支',empty1:'此时间段暂无记录',empty2:'此时间段暂无记录<br>点击右下角的 + 按钮',edit:'编辑',del:'删除',delCatA:'删除{0}',catName:'类别名称',newCatAria:'新类别',add:'添加',newCat:'+ 新建',done:'完成',manage:'编辑/删除',minCat:'至少需要保留一个类别',catDeleted:'已删除“{0}”',undo:'撤销',enterName:'请输入名称',catExists:'该类别已存在',catAdded:'类别已添加',amtErr:'请输入大于 0 的金额',pickCat:'请选择类别',pickDate:'请选择日期',saveQ:'保存修改？',saveT:'这条记录将被替换为修改后的内容',saved:'记录已保存',edited:'已修改',delQ:'确认删除？',delT:'将删除记录：{0} · {1} ฿',delBtn:'删除',deleted:'已删除',syncDone:'已与云端同步',syncFail:'同步失败',bnoteOn:'正在自动与云端同步。每次添加、修改或删除都会保存，在其他设备上打开即可看到最新数据。',bnoteLogin:'使用 Google 登录后才能云端同步。',bnoteNo:'尚未连接 Supabase（请填写 config.js），但仍可备份为文件。',bkReadErr:'无法读取备份文件',bkFmtErr:'备份文件格式不正确',restored:'已恢复（{0} 条）',undoBack:'撤销',noSB:'尚未连接 Supabase (config.js)',logoutQ:'退出登录？',logoutT:'将清除本设备上的数据，云端数据不受影响。',logoutBtn:'退出登录',pulled:'已从云端拉取',pullFail:'无法从云端拉取',dataFail:'无法读取数据',langTitle:'选择语言',gm:'早上好',ga:'下午好',ge:'晚上好'},
+ru:{appTitle:'Учёт доходов и расходов',tips:'Чаевые',backup:'Резервная копия',logout:'Выйти',lang:'Язык',period:'Период',day:'По дням',month:'По месяцам',year:'По годам',prev:'Назад',next:'Вперёд',today:'Сегодня',balance:'Баланс (฿)',income:'Доходы',expense:'Расходы',entries:'Записи',addNew:'Добавить запись',newEntry:'Новая запись',editEntry:'Изменить запись',close:'Закрыть',amountAria:'Сумма (бат)',category:'Категория',date:'Дата',note:'Заметка',optional:'Необязательно',save:'Сохранить',saveEdit:'Сохранить изменения',syncNow:'Синхронизировать с облаком',pullNow:'Загрузить из облака',fileSave:'Сохранить в файл (.json)',fileLoad:'Восстановить из файла',gateHint:'Войдите через Google, чтобы хранить данные в облаке',loginBtn:'Войти через Google',tipTitle:'Угостите меня сладостями? ☕',tipText:'Если приложение вам полезно, можно оставить небольшие чаевые. Это совершенно необязательно, пользоваться приложением можно и так. Спасибо!',tipMiss:'Изображение QR ещё не добавлено (tip-qr.png)',tipScan:'Откройте банковское приложение и отсканируйте этот QR-код функцией <b>Сканировать</b>, либо сохраните изображение и выберите его из галереи в банковском приложении.',tipSave:'Сохранить изображение',tipSaved:'Изображение сохранено',cancel:'Отмена',byDay:'По дням',byMonth:'По месяцам',inS:'Доход',outS:'Расход',empty1:'За этот период записей пока нет',empty2:'За этот период записей пока нет<br>Нажмите кнопку + справа внизу',edit:'Изменить',del:'Удалить',delCatA:'Удалить {0}',catName:'Название категории',newCatAria:'Новая категория',add:'Добавить',newCat:'+ Новая',done:'Готово',manage:'Изменить/удалить',minCat:'Нужна хотя бы одна категория',catDeleted:'«{0}» удалена',undo:'Отменить',enterName:'Введите название',catExists:'Такая категория уже есть',catAdded:'Категория добавлена',amtErr:'Введите сумму больше 0',pickCat:'Выберите категорию',pickDate:'Выберите дату',saveQ:'Сохранить изменения?',saveT:'Запись будет заменена изменённой версией',saved:'Запись сохранена',edited:'Запись обновлена',delQ:'Удалить?',delT:'Будет удалена запись: {0} · {1} ฿',delBtn:'Удалить',deleted:'Удалено',syncDone:'Синхронизировано с облаком',syncFail:'Ошибка синхронизации',bnoteOn:'Идёт автоматическая синхронизация с облаком. Каждое добавление, изменение или удаление сохраняется, а на другом устройстве вы увидите актуальные данные.',bnoteLogin:'Войдите через Google, чтобы включить облачную синхронизацию.',bnoteNo:'Supabase ещё не подключён (заполните config.js). Резервную копию в файл сделать можно.',bkReadErr:'Не удалось прочитать файл копии',bkFmtErr:'Неверный формат файла копии',restored:'Восстановлено ({0} записей)',undoBack:'Отменить',noSB:'Supabase не подключён (config.js)',logoutQ:'Выйти?',logoutT:'Данные на этом устройстве будут удалены. Данные в облаке не пострадают.',logoutBtn:'Выйти',pulled:'Данные загружены из облака',pullFail:'Не удалось загрузить из облака',dataFail:'Не удалось загрузить данные',langTitle:'Выберите язык',gm:'Доброе утро',ga:'Добрый день',ge:'Добрый вечер'}
+};
+const MONS={
+my:['ဇန်နဝါရီ','ဖေဖော်ဝါရီ','မတ်','ဧပြီ','မေ','ဇွန်','ဇူလိုင်','ဩဂုတ်','စက်တင်ဘာ','အောက်တိုဘာ','နိုဝင်ဘာ','ဒီဇင်ဘာ'],
+en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+th:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],
+zh:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+ru:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь']};
+const MSG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const DEFK={i:['sales','salary','otherin'],e:['food','rent','travel','otherout']};
+const DEFN={
+my:{sales:'ရောင်းရငွေ',salary:'လစာ',otherin:'အခြားဝင်ငွေ',food:'အစားအသောက်',rent:'ငှားရမ်းခ',travel:'ခရီးစရိတ်',otherout:'အခြားထွက်ငွေ'},
+en:{sales:'Sales',salary:'Salary',otherin:'Other income',food:'Food',rent:'Rent',travel:'Travel',otherout:'Other expense'},
+th:{sales:'ยอดขาย',salary:'เงินเดือน',otherin:'รายรับอื่น ๆ',food:'อาหาร',rent:'ค่าเช่า',travel:'ค่าเดินทาง',otherout:'รายจ่ายอื่น ๆ'},
+zh:{sales:'销售收入',salary:'工资',otherin:'其他收入',food:'餐饮',rent:'房租',travel:'交通',otherout:'其他支出'},
+ru:{sales:'Продажи',salary:'Зарплата',otherin:'Прочие доходы',food:'Питание',rent:'Аренда',travel:'Поездки',otherout:'Прочие расходы'}};
+let LANG=load('ie-lang','my');if(!T[LANG])LANG='my';
+let MON=MONS[LANG];
+const t=(k,...a)=>{let s=(T[LANG]&&T[LANG][k])||T.en[k]||k;a.forEach((v,i)=>{s=s.split('{'+i+'}').join(v)});return s};
+const defCats=l=>({i:DEFK.i.map(k=>DEFN[l][k]),e:DEFK.e.map(k=>DEFN[l][k])});
+const REV={};Object.keys(DEFN).forEach(l=>Object.keys(DEFN[l]).forEach(k=>{REV[DEFN[l][k]]=k}));
+const cn=c=>REV[c]?DEFN[LANG][REV[c]]:c;
+let E=load('ie-entries',[]),CATS=load('ie-cats',defCats(LANG));
+if(!CATS.i||!CATS.e)CATS=defCats(LANG);
 let view='day',cur=today(),type='i',cat='',editId=null,manage=false,adding=false;
 const key=()=>view==='day'?cur:view==='month'?cur.slice(0,7):cur.slice(0,4);
 const sum=(L,t)=>L.filter(x=>x.t===t).reduce((s,x)=>s+x.a,0);
-const dlabel=k=>{const [y,m,d]=k.split('-').map(Number);return d+' '+MON[m-1]+' '+y};
+const dlabel=k=>{const [y,m,d]=k.split('-').map(Number);return LANG==='zh'?y+'年'+m+'月'+d+'日':d+' '+(LANG==='ru'?MSG[m-1]:MON[m-1])+' '+y};
+const mlabel=(y,m)=>LANG==='zh'?y+'年'+m+'月':MON[m-1]+' '+y;
 
 /* toast */
 function toast(msg,o={}){
@@ -204,7 +239,7 @@ function toast(msg,o={}){
 function render(){
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   const [y,m]=cur.split('-').map(Number);
-  $('#lb').textContent=view==='day'?dlabel(cur):view==='month'?MON[m-1]+' '+y:String(y);
+  $('#lb').textContent=view==='day'?dlabel(cur):view==='month'?mlabel(y,m):String(y);
   const k=key(),L=E.filter(x=>x.d.startsWith(k));
   const I=sum(L,'i'),X=sum(L,'e');
   $('#sI').textContent=fmt(I);$('#sE').textContent=fmt(X);$('#sB').textContent=fmt(I-X);$('.hero').classList.toggle('neg',I-X<0);
@@ -212,12 +247,12 @@ function render(){
   const bd=$('#bd'),show=view!=='day';
   $('#bdT').style.display=bd.style.display=show?'':'none';
   if(show){
-    $('#bdT').textContent=view==='month'?'ရက်အလိုက်':'လအလိုက်';
+    $('#bdT').textContent=view==='month'?t('byDay'):t('byMonth');
     const g={};L.forEach(x=>{const q=view==='month'?x.d:x.d.slice(0,7);(g[q]=g[q]||[]).push(x)});
     const ks=Object.keys(g).sort();
     const mx=Math.max(1,...ks.map(q=>Math.max(sum(g[q],'i'),sum(g[q],'e'))));
     bd.innerHTML=ks.length?ks.map(q=>{const i=sum(g[q],'i'),e=sum(g[q],'e');
-      return '<button class="bd" data-k="'+q+'"><div class="r"><span>'+(view==='year'?MON[+q.slice(5)-1]:dlabel(q))+'</span><b class="'+(i-e<0?'nm':'')+'">'+fmt(i-e)+'</b></div><div class="n">ဝင် '+fmt(i)+' · ထွက် '+fmt(e)+'</div><div class="bars"><i class="bi" style="width:'+i/mx*100+'%"></i><i class="be" style="width:'+e/mx*100+'%"></i></div></button>'}).join(''):'<div class="empty">ဤကာလအတွက် မှတ်တမ်း မရှိသေးပါ</div>';
+      return '<button class="bd" data-k="'+q+'"><div class="r"><span>'+(view==='year'?MON[+q.slice(5)-1]:dlabel(q))+'</span><b class="'+(i-e<0?'nm':'')+'">'+fmt(i-e)+'</b></div><div class="n">'+t('inS')+' '+fmt(i)+' · '+t('outS')+' '+fmt(e)+'</div><div class="bars"><i class="bi" style="width:'+i/mx*100+'%"></i><i class="be" style="width:'+e/mx*100+'%"></i></div></button>'}).join(''):'<div class="empty">'+t('empty1')+'</div>';
   }
   const en=$('#en'),sh=view!=='year';
   $('#enT').style.display=en.style.display=sh?'':'none';
@@ -226,18 +261,18 @@ function render(){
   let h='',last='';
   S.forEach(x=>{
     if(view==='month'&&x.d!==last){last=x.d;const dd=S.filter(z=>z.d===x.d);h+='<div class="dh"><span>'+dlabel(x.d)+'</span><span class="'+(sum(dd,'i')-sum(dd,'e')<0?'nm':'')+'">'+fmt(sum(dd,'i')-sum(dd,'e'))+'</span></div>'}
-    h+='<div class="ent"><button class="m" data-edit="'+x.id+'"><div><span class="dot '+x.t+'"></span>'+esc(x.c)+'</div>'+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</button><span class="amt '+x.t+'">'+(x.t==='i'?'+':'−')+fmt(x.a)+'</span><button class="x" data-edit="'+x.id+'" aria-label="ပြင်မည်">'+IC.edit+'</button><button class="x del" data-del="'+x.id+'" aria-label="ဖျက်မည်">'+IC.del+'</button></div>';
+    h+='<div class="ent"><button class="m" data-edit="'+x.id+'"><div><span class="dot '+x.t+'"></span>'+esc(cn(x.c))+'</div>'+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</button><span class="amt '+x.t+'">'+(x.t==='i'?'+':'−')+fmt(x.a)+'</span><button class="x" data-edit="'+x.id+'" aria-label="'+t('edit')+'">'+IC.edit+'</button><button class="x del" data-del="'+x.id+'" aria-label="'+t('del')+'">'+IC.del+'</button></div>';
   });
-  en.innerHTML=h||'<div class="empty">ဤကာလအတွက် မှတ်တမ်း မရှိသေးပါ။<br>ညာဘက်အောက်က + ကို နှိပ်ပါ</div>';
+  en.innerHTML=h||'<div class="empty">'+t('empty2')+'</div>';
 }
 
 /* chips */
 function chips(){
   const box=$('#chips'),tc=type==='i'?'--in':'--ex',tb=type==='i'?'--inb':'--exb';
   box.style.setProperty('--tc','var('+tc+')');box.style.setProperty('--tb','var('+tb+')');
-  let h=CATS[type].map(c=>'<span class="cw"><button type="button" class="chip" aria-pressed="'+(c===cat)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'+(manage?'<button type="button" class="cx" data-x="'+esc(c)+'" aria-label="'+esc(c)+' ဖျက်မည်">×</button>':'')+'</span>').join('');
-  h+=adding?'<div class="addc"><input id="newc" maxlength="24" placeholder="အမျိုးအစားအမည်" aria-label="အမျိုးအစားအသစ်"><button type="button" id="okc">ထည့်မည်</button></div>':'<button type="button" class="chip ghost" id="plus">+ အသစ်</button>';
-  h+='<button type="button" class="chip ghost" id="mng">'+(manage?'ပြီးပြီ':'ပြင်/ဖျက်')+'</button>';
+  let h=CATS[type].map(c=>'<span class="cw"><button type="button" class="chip" aria-pressed="'+(c===cat)+'" data-c="'+esc(c)+'">'+esc(cn(c))+'</button>'+(manage?'<button type="button" class="cx" data-x="'+esc(c)+'" aria-label="'+esc(t('delCatA',cn(c)))+'">×</button>':'')+'</span>').join('');
+  h+=adding?'<div class="addc"><input id="newc" maxlength="24" placeholder="'+esc(t('catName'))+'" aria-label="'+esc(t('newCatAria'))+'"><button type="button" id="okc">'+t('add')+'</button></div>':'<button type="button" class="chip ghost" id="plus">'+t('newCat')+'</button>';
+  h+='<button type="button" class="chip ghost" id="mng">'+(manage?t('done'):t('manage'))+'</button>';
   box.innerHTML=h;
   if(adding)$('#newc').focus();
 }
@@ -248,8 +283,8 @@ function setType(t){type=t;if(!CATS[type].includes(cat))cat=CATS[type][0]||'';
 function openSheet(id){
   editId=id||null;manage=adding=false;
   const x=id&&E.find(z=>z.id===id);
-  $('#shT').textContent=x?'မှတ်တမ်းပြင်မည်':'မှတ်တမ်းအသစ်';
-  $('#save').textContent=x?'ပြင်ပြီးသိမ်းမည်':'သိမ်းမည်';
+  $('#shT').textContent=x?t('editEntry'):t('newEntry');
+  $('#save').textContent=x?t('saveEdit'):t('save');
   $('#amt').value=x?x.a:'';$('#note').value=x?x.n:'';
   $('#date').value=x?x.d:(view==='day'?cur:(today().startsWith(key())?today():cur));
   cat=x?x.c:'';setType(x?x.t:type);
@@ -257,7 +292,7 @@ function openSheet(id){
   $('#bk').classList.add('on');$('#sheet').classList.add('on');$('#sheet').setAttribute('aria-hidden','false');
   setTimeout(()=>$('#amt').focus(),250);
 }
-function closeSheet(){$('#tsheet').classList.remove('on');$('#bsheet').classList.remove('on');$('#bk').classList.remove('on');$('#sheet').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true')}
+function closeSheet(){$('#lsheet').classList.remove('on');$('#tsheet').classList.remove('on');$('#bsheet').classList.remove('on');$('#bk').classList.remove('on');$('#sheet').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true')}
 
 /* events */
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;render()}};
@@ -271,11 +306,11 @@ $('#chips').onclick=e=>{
   const t=e.target;
   if(t.dataset.c!==undefined){cat=t.dataset.c;chips()}
   else if(t.dataset.x!==undefined){
-    if(CATS[type].length<2){toast('အနည်းဆုံး အမျိုးအစား တစ်ခု ရှိရပါမယ်',{kind:'err'});return}
+    if(CATS[type].length<2){toast(t('minCat'),{kind:'err'});return}
     const c=t.dataset.x,idx=CATS[type].indexOf(c);
     CATS[type]=CATS[type].filter(z=>z!==c);store('ie-cats',CATS);
     if(cat===c)cat=CATS[type][0];chips();
-    toast('"'+c+'" ကို ဖျက်ပြီးပါပြီ',{action:'ပြန်ယူမည်',fn:()=>{CATS[type].splice(idx,0,c);store('ie-cats',CATS);chips()}});
+    toast(t('catDeleted',cn(c)),{action:t('undo'),fn:()=>{CATS[type].splice(idx,0,c);store('ie-cats',CATS);chips()}});
   }
   else if(t.id==='plus'){adding=true;chips()}
   else if(t.id==='mng'){manage=!manage;adding=false;chips()}
@@ -284,21 +319,21 @@ $('#chips').onclick=e=>{
 $('#chips').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='newc'){e.preventDefault();addCat()}});
 function addCat(){
   const v=$('#newc').value.trim();
-  if(!v){toast('အမည်ထည့်ပါ',{kind:'err'});return}
-  if(CATS[type].some(c=>c.toLowerCase()===v.toLowerCase())){toast('ဤအမျိုးအစား ရှိပြီးသား ဖြစ်ပါတယ်',{kind:'err'});return}
-  CATS[type].push(v);store('ie-cats',CATS);cat=v;adding=false;chips();toast('အမျိုးအစားအသစ် ထည့်ပြီးပါပြီ',{kind:'ok'});
+  if(!v){toast(t('enterName'),{kind:'err'});return}
+  if(CATS[type].some(c=>c.toLowerCase()===v.toLowerCase())){toast(t('catExists'),{kind:'err'});return}
+  CATS[type].push(v);store('ie-cats',CATS);cat=v;adding=false;chips();toast(t('catAdded'),{kind:'ok'});
 }
 $('#save').onclick=async()=>{
   const a=parseFloat($('#amt').value),d=$('#date').value;
-  if(!(a>0)){toast('ပမာဏကို 0 ထက်ကြီးအောင် ထည့်ပါ',{kind:'err'});$('#amt').focus();return}
-  if(!cat){toast('အမျိုးအစား ရွေးပါ',{kind:'err'});return}
-  if(!d){toast('ရက်စွဲ ရွေးပါ',{kind:'err'});return}
-  if(editId&&!await ask('ပြင်ဆင်ချက် သိမ်းမလား?','ဒီမှတ်တမ်းကို ပြောင်းလဲထားတဲ့အတိုင်း အစားထိုးပါမယ်','သိမ်းမည်'))return;
+  if(!(a>0)){toast(t('amtErr'),{kind:'err'});$('#amt').focus();return}
+  if(!cat){toast(t('pickCat'),{kind:'err'});return}
+  if(!d){toast(t('pickDate'),{kind:'err'});return}
+  if(editId&&!await ask(t('saveQ'),t('saveT'),t('save')))return;
   const rec={d:d,t:type,c:cat,a:a,n:$('#note').value.trim()};
   if(editId){E=E.map(x=>x.id===editId?{...x,...rec}:x)}else E.push({id:Date.now(),...rec});
   store('ie-entries',E);
   const was=editId;cur=d;closeSheet();render();
-  playOk();toast(was?'ပြင်ပြီးပါပြီ':'မှတ်တမ်း သိမ်းပြီးပါပြီ',{kind:'ok'});
+  playOk();toast(was?t('edited'):t('saved'),{kind:'ok'});
 };
 document.addEventListener('click',e=>{
   const del=e.target.closest('[data-del]');
@@ -351,9 +386,9 @@ function ask(title,text,yes,danger){return new Promise(res=>{
  const done=v=>{$('#cfm').hidden=true;$('#cbk').classList.remove('on');y.onclick=$('#cNo').onclick=$('#cbk').onclick=null;document.removeEventListener('keydown',kd);res(v)};
  document.addEventListener('keydown',kd);y.onclick=()=>done(true);$('#cNo').onclick=()=>done(false);$('#cbk').onclick=()=>done(false)})}
 async function confirmDel(id){const x=E.find(z=>z.id===id);if(!x)return;
- if(!await ask('ဖျက်မလား?',x.c+' · '+fmt(x.a)+' ฿ မှတ်တမ်းကို ဖျက်ပါမယ်','ဖျက်မည်',true))return;
+ if(!await ask(t('delQ'),t('delT',cn(x.c),fmt(x.a)),t('delBtn'),true))return;
  E=E.filter(z=>z.id!==id);store('ie-entries',E);render();
- toast('ဖျက်ပြီးပါပြီ',{action:'ပြန်ယူမည်',fn:()=>{E.push(x);store('ie-entries',E);render()}})}
+ toast(t('deleted'),{action:t('undo'),fn:()=>{E.push(x);store('ie-entries',E);render()}})}
 /* header, Google sign-in (Supabase), sync */
 const ico=p=>'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const IC={edit:ico('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),del:ico('<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>')};
@@ -362,9 +397,9 @@ const SB=(window.supabase&&CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY)?supabase.cre
 let USER=null,UNAME='',synced=new Map(),timer=null,pulling=false,dirty=false;
 const sig=x=>JSON.stringify([x.d,x.t,x.c,x.a,x.n]);
 const cache=()=>{try{localStorage.setItem('ie-entries',JSON.stringify(E));localStorage.setItem('ie-cats',JSON.stringify(CATS))}catch(e){}};
-function greet(){const h=new Date().getHours();$('#hi').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(UNAME?' @'+UNAME:'')}
+function greet(){const h=new Date().getHours();$('#hi').textContent=(h<12?t('gm'):h<17?t('ga'):t('ge'))+(UNAME?' @'+UNAME:'')}
 function gate(){const out=!!SB&&!USER;$('#gate').hidden=!out;document.querySelector('main').inert=out;
- $('#gh').textContent='Google account နဲ့ ဝင်ပြီး ဒေတာကို cloud မှာ သိမ်းပါ';$('#login').textContent='Google နဲ့ ဝင်မည်';
+ $('#gh').textContent=t('gateHint');$('#login').textContent=t('loginBtn');
  if(out&&window.lottie&&!$('#gcoin').firstChild)lottie.loadAnimation({container:$('#gcoin'),renderer:'svg',loop:true,autoplay:!RM,animationData:JSON.parse(JSON.stringify(COIN))})}
 async function push(force){
  if(!SB||!USER||pulling)return;
@@ -375,8 +410,8 @@ async function push(force){
   if(gone.length){const r=await SB.from('entries').delete().in('id',gone);if(r.error)throw r.error}
   const s2=await SB.from('user_settings').upsert({user_id:USER.id,cats:CATS},{onConflict:'user_id'});if(s2.error)throw s2.error;
   E.forEach(x=>synced.set(x.id,sig(x)));gone.forEach(id=>synced.delete(id));dirty=false;
-  if(force)toast('Cloud နဲ့ sync လုပ်ပြီးပါပြီ',{kind:'ok'});
- }catch(e){toast('Sync မအောင်မြင်ပါ'+(e&&e.message?' – '+e.message:''),{kind:'err'})}
+  if(force)toast(t('syncDone'),{kind:'ok'});
+ }catch(e){toast(t('syncFail')+(e&&e.message?' – '+e.message:''),{kind:'err'})}
 }
 window.__sync=()=>{dirty=true;clearTimeout(timer);timer=setTimeout(()=>push(false),700)};
 async function pull(){
@@ -392,22 +427,22 @@ async function pull(){
  }finally{pulling=false}
 }
 const snapJ=()=>JSON.stringify({v:1,at:new Date().toISOString(),entries:E,cats:CATS});
-function bnote(){$('#bnote').textContent=SB?(USER?'Cloud နဲ့ အလိုအလျောက် sync လုပ်နေပါတယ်။ မှတ်တမ်းထည့်/ပြင်/ဖျက်တိုင်း သိမ်းပြီး တခြားစက်ကနေ ပြန်ဖွင့်ရင် နောက်ဆုံးဒေတာ ပေါ်ပါမယ်။':'Google နဲ့ ဝင်ပြီးမှ cloud sync ရပါမယ်။'):'Supabase မချိတ်ရသေးပါ (config.js ကို ဖြည့်ပါ)။ ဖိုင်အဖြစ် backup လုပ်လို့ရပါတယ်။';
- $('#cUp').textContent='Cloud သို့ အခု sync လုပ်မည်';$('#cDown').textContent='Cloud မှ ပြန်ဆွဲမည်';$('#cUp').disabled=$('#cDown').disabled=!(SB&&USER)}
+function bnote(){$('#bnote').textContent=SB?(USER?t('bnoteOn'):t('bnoteLogin')):t('bnoteNo');
+ $('#cUp').textContent=t('syncNow');$('#cDown').textContent=t('pullNow');$('#cUp').disabled=$('#cDown').disabled=!(SB&&USER)}
 function applyBackup(txt){
- let o;try{o=JSON.parse(txt)}catch(e){toast('Backup ဖိုင်ကို မဖတ်နိုင်ပါ',{kind:'err'});return}
- if(!o||!Array.isArray(o.entries)){toast('Backup ဖိုင် ပုံစံမမှန်ပါ',{kind:'err'});return}
+ let o;try{o=JSON.parse(txt)}catch(e){toast(t('bkReadErr'),{kind:'err'});return}
+ if(!o||!Array.isArray(o.entries)){toast(t('bkFmtErr'),{kind:'err'});return}
  const pE=E,pC=CATS;
  E=o.entries.filter(x=>x&&x.d&&x.a>=0&&(x.t==='i'||x.t==='e')).map((x,i)=>({id:Date.now()+i,d:String(x.d).slice(0,10),t:x.t,c:String(x.c||''),a:+x.a,n:String(x.n||'')}));
  if(o.cats&&Array.isArray(o.cats.i)&&Array.isArray(o.cats.e))CATS={i:o.cats.i.map(String),e:o.cats.e.map(String)};
  store('ie-entries',E);store('ie-cats',CATS);render();
- toast('ပြန်ထည့်ပြီးပါပြီ ('+E.length+' ခု)',{kind:'ok',action:'နောက်ပြန်',fn:()=>{E=pE;CATS=pC;store('ie-entries',E);store('ie-cats',CATS);render()}});
+ toast(t('restored',E.length),{kind:'ok',action:t('undoBack'),fn:()=>{E=pE;CATS=pC;store('ie-entries',E);store('ie-cats',CATS);render()}});
 }
 $('#login').onclick=()=>SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
 $('#lo').onclick=async()=>{
- if(!SB){toast('Supabase မချိတ်ရသေးပါ (config.js)',{kind:'err'});return}
- if(!await ask('Log out လုပ်မလား?','ဒီစက်ထဲက ဒေတာကို ရှင်းပါမယ်။ Cloud ထဲက ဒေတာ မပျက်ပါဘူး','Log out',true))return;
- await SB.auth.signOut();USER=null;UNAME='';synced=new Map();E=[];CATS=JSON.parse(JSON.stringify(DEF));cache();closeSheet();greet();gate();render()};
+ if(!SB){toast(t('noSB'),{kind:'err'});return}
+ if(!await ask(t('logoutQ'),t('logoutT'),t('logoutBtn'),true))return;
+ await SB.auth.signOut();USER=null;UNAME='';synced=new Map();E=[];CATS=defCats(LANG);cache();closeSheet();greet();gate();render()};
 window.addEventListener('online',()=>{if(USER&&dirty)push(false)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&USER&&!dirty&&!pulling)pull().catch(()=>{})});
 window.addEventListener('pagehide',()=>{if(dirty&&USER){clearTimeout(timer);push(false)}});
@@ -415,7 +450,7 @@ $('#bkb').onclick=()=>{bnote();$('#bk').classList.add('on');$('#bsheet').classLi
 $('#bclose').onclick=closeSheet;
 $('#tclose').onclick=closeSheet;
 $('#tipsave').onclick=async()=>{
- const dl=()=>{const a=document.createElement('a');a.href='tip-qr.png';a.download='tip-qr.png';document.body.appendChild(a);a.click();a.remove();toast('ပုံကို သိမ်းပြီးပါပြီ',{kind:'ok'})};
+ const dl=()=>{const a=document.createElement('a');a.href='tip-qr.png';a.download='tip-qr.png';document.body.appendChild(a);a.click();a.remove();toast(t('tipSaved'),{kind:'ok'})};
  try{
   const r=await fetch('tip-qr.png');const b=await r.blob();
   const f=new File([b],'tip-qr.png',{type:b.type||'image/png'});
@@ -424,17 +459,30 @@ $('#tipsave').onclick=async()=>{
  dl()};
 $('#tipb').onclick=()=>{$('#bk').classList.add('on');$('#tsheet').classList.add('on')};
 $('#cUp').onclick=()=>push(true);
-$('#cDown').onclick=()=>pull().then(()=>{closeSheet();toast('Cloud မှ ပြန်ဆွဲပြီးပါပြီ',{kind:'ok'})}).catch(e=>toast('ပြန်ဆွဲလို့မရပါ'+(e&&e.message?' – '+e.message:''),{kind:'err'}));
+$('#cDown').onclick=()=>pull().then(()=>{closeSheet();toast(t('pulled'),{kind:'ok'})}).catch(e=>toast(t('pullFail')+(e&&e.message?' – '+e.message:''),{kind:'err'}));
 $('#fSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([snapJ()],{type:'application/json'}));a.download='income-expense-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('#fLoad').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{closeSheet();applyBackup(t)});e.target.value=''};
 if(SB)SB.auth.onAuthStateChange((ev,sess)=>{
  const u=sess&&sess.user||null;
  if(u&&(!USER||USER.id!==u.id)){USER=u;const m=u.user_metadata||{};UNAME=m.full_name||m.name||(u.email||'').split('@')[0];greet();gate();bnote();
-  setTimeout(()=>pull().catch(e=>toast('ဒေတာမဖတ်နိုင်ပါ'+(e&&e.message?' – '+e.message:''),{kind:'err'})),0)}
+  setTimeout(()=>pull().catch(e=>toast(t('dataFail')+(e&&e.message?' – '+e.message:''),{kind:'err'})),0)}
  else if(!u&&USER){USER=null;gate()}else if(!u)gate()});
 greet();gate();
 const render0=render;render=function(){render0();mountCoin()};
-render();
+function applyLang(){
+ document.documentElement.lang=LANG;document.title=t('appTitle');
+ document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=t(e.dataset.i)});
+ document.querySelectorAll('[data-ih]').forEach(e=>{e.innerHTML=t(e.dataset.ih)});
+ document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
+ document.querySelectorAll('[data-ip]').forEach(e=>{e.placeholder=t(e.dataset.ip)});
+ $('#langs').innerHTML=LANGS.map(l=>'<button type="button" class="bbtn" data-l="'+l[0]+'" aria-pressed="'+(l[0]===LANG)+'">'+l[1]+'</button>').join('');
+ greet();bnote();gate();chips();render();
+}
+function setLang(l){if(!T[l])return;LANG=l;MON=MONS[l];try{localStorage.setItem('ie-lang',JSON.stringify(l))}catch(e){}closeSheet();applyLang()}
+$('#langb').onclick=()=>{$('#bk').classList.add('on');$('#lsheet').classList.add('on')};
+$('#lclose').onclick=closeSheet;
+$('#langs').onclick=e=>{const b=e.target.closest('[data-l]');if(b)setLang(b.dataset.l)};
+applyLang();
 </script>
 </body>
 </html>

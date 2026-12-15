@@ -109,6 +109,9 @@ label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
 .ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center;color:var(--tx)}
 .x svg{display:block;margin:auto}.x.del{color:var(--ex)}
 .bbtn{display:block;width:100%;min-height:50px;margin-top:10px;border:1.5px solid var(--ln);border-radius:14px;background:var(--bg);font-weight:600;text-align:center;line-height:50px;cursor:pointer}
+.tipbox{text-align:center}.tipbox p{color:var(--mu);margin:4px 0 10px}
+.tipbox img{width:min(260px,70vw);height:auto;border-radius:14px;background:#fff;padding:8px;border:1px solid var(--ln)}
+#tipmiss{display:none;color:var(--ex)}
 .bbtn:disabled{opacity:.45;cursor:default}
 .bnote{color:var(--mu);font-size:14px;line-height:1.7;margin:0}
 #gate{position:fixed;inset:0;background:var(--bg);z-index:80;display:grid;place-items:center;text-align:center;padding:24px}
@@ -120,6 +123,7 @@ label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
 <body>
 <main>
 <header class="hd"><div class="hi" id="hi"></div><div class="hb">
+<button class="ic" id="tipb" aria-label="Tips"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg></button>
 <button class="ic" id="bkb" aria-label="Backup"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></button>
 <button class="ic" id="lo" aria-label="Log out"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>
 </div></header>
@@ -152,6 +156,13 @@ label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
 <label class="bbtn" for="fLoad">ဖိုင်မှ ပြန်ထည့်မည်</label><input id="fLoad" type="file" accept=".json,application/json" hidden>
 </section>
 <div id="gate" hidden><div class="gc"><div class="coin" id="gcoin"></div><b>ဝင်ငွေ / ထွက်ငွေ မှတ်တမ်း</b><p id="gh"></p><button class="save" id="login">ဝင်ရောက်မည်</button></div></div>
+<section class="sheet" id="tsheet" role="dialog" aria-modal="true" aria-label="Tips">
+<div class="sh-h"><b>မုန့်ဖိုးလေး ပေးမလား? ☕</b><button class="ig" id="tclose" aria-label="ပိတ်မည်">×</button></div>
+<div class="tipbox"><p>ဒီ app ကို အသုံးဝင်တယ်ဆိုရင် မုန့်ဖိုးလေး ကူညီနိုင်ပါတယ်။ မပေးလည်း ပြဿနာမရှိပါဘူး၊ ဆက်သုံးနိုင်ပါတယ်။ ကျေးဇူးတင်ပါတယ်။</p>
+<img id="tipimg" src="tip-qr.png" alt="Bank QR" onerror="this.style.display='none';document.getElementById('tipmiss').style.display='block'">
+<p id="tipmiss">QR ပုံ မထည့်ရသေးပါ (tip-qr.png)</p>
+<p>ဘဏ် app ထဲက <b>Scan</b> နဲ့ ဒီ QR ကို scan ဖတ်ပါ။</p></div>
+</section>
 <div class="bk" id="cbk"></div>
 <div id="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cT" hidden><b id="cT"></b><p id="cP"></p><div class="cb"><button class="bbtn" id="cNo">မလုပ်တော့ပါ</button><button class="bbtn" id="cYes"></button></div></div>
 <div id="ok" aria-hidden="true"><div id="okAnim"></div></div>
@@ -245,7 +256,7 @@ function openSheet(id){
   $('#bk').classList.add('on');$('#sheet').classList.add('on');$('#sheet').setAttribute('aria-hidden','false');
   setTimeout(()=>$('#amt').focus(),250);
 }
-function closeSheet(){$('#bsheet').classList.remove('on');$('#bk').classList.remove('on');$('#sheet').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true')}
+function closeSheet(){$('#tsheet').classList.remove('on');$('#bsheet').classList.remove('on');$('#bk').classList.remove('on');$('#sheet').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true')}
 
 /* events */
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){view=b.dataset.v;render()}};
@@ -398,6 +409,8 @@ $('#lo').onclick=async()=>{
  await SB.auth.signOut();USER=null;UNAME='';synced=new Map();E=[];CATS=JSON.parse(JSON.stringify(DEF));cache();closeSheet();greet();gate();render()};
 $('#bkb').onclick=()=>{bnote();$('#bk').classList.add('on');$('#bsheet').classList.add('on')};
 $('#bclose').onclick=closeSheet;
+$('#tclose').onclick=closeSheet;
+$('#tipb').onclick=()=>{$('#bk').classList.add('on');$('#tsheet').classList.add('on')};
 $('#cUp').onclick=()=>push(true);
 $('#cDown').onclick=()=>pull().then(()=>{closeSheet();toast('Cloud မှ ပြန်ဆွဲပြီးပါပြီ',{kind:'ok'})}).catch(e=>toast('ပြန်ဆွဲလို့မရပါ'+(e&&e.message?' – '+e.message:''),{kind:'err'}));
 $('#fSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([snapJ()],{type:'application/json'}));a.download='income-expense-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};

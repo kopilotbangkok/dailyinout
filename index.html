@@ -433,8 +433,8 @@ function greet(){const h=new Date().getHours();
   ga:['#f59e0b','<g class="gi-spin"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g><circle class="gi-core" cx="12" cy="12" r="4"/>'],
   ge:['#8ea6ff','<g class="gi-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g><path class="gi-st s1" d="M19 3v2M18 4h2"/><path class="gi-st s2" d="M5 4v1.6M4.2 4.8h1.6"/>']}[k];
  const el=$('#hi');
- el.innerHTML='<svg class="gi gi-'+k+'" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="'+P[0]+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[1]+'</svg>'+(UNAME?'<span>@'+esc(UNAME)+'</span>':'');
- el.title=el.dataset.g=t(k);el.setAttribute('aria-label',t(k)+(UNAME?' @'+UNAME:''))}
+ el.innerHTML='<svg class="gi gi-'+k+'" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="'+P[0]+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[1]+'</svg>'+(UNAME?'<span>'+esc(UNAME)+'</span>':'');
+ el.title=el.dataset.g=t(k);el.setAttribute('aria-label',t(k)+(UNAME?' '+UNAME:''))}
 function gate(){const out=!!SB&&authReady&&!USER;if(!SB||(authReady&&!USER))setSync('err');else if(!authReady)setSync('busy');$('#gate').hidden=!out;document.querySelector('main').inert=out;
  $('#gh').textContent=t('gateHint');$('#gdbg').textContent=(out&&/[?&]debug/.test(location.search))?load('ie-authlog',[]).join('\n'):'';$('#login').textContent=t('loginBtn');
  if(out&&window.lottie&&!$('#gcoin').firstChild)lottie.loadAnimation({container:$('#gcoin'),renderer:'svg',loop:true,autoplay:!RM,animationData:JSON.parse(JSON.stringify(COIN))})}

@@ -1,0 +1,1 @@
+[{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "app.dailyinout", "sha256_cert_fingerprints": ["6D:C4:E9:CF:98:3A:31:82:1C:BA:DE:00:77:B0:A6:D0:F6:13:62:F3:82:45:16:0A:A5:15:51:6B:40:D3:4F:DF"]}}]
